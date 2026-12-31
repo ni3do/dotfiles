@@ -235,7 +235,18 @@ installs the old stack; switch it over, or delete `omniwm/`, when the trial ends
 - `shell/shell.luau`: bar widgets and Catppuccin palette
 
 Saving a file reloads it. The Settings window writes to `settings.luau`, so
-check `git diff` after using it. Back to the old stack:
+check `git diff` after using it.
+
+`Command+Space` opens OmniWM's search, so Spotlight's shortcut has to be off. Use
+`<true/>` instead of `<false/>` to give it back:
+
+```bash
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
+  '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+```
+
+Back to the old stack:
 
 ```bash
 osascript -e 'quit app "OmniWM"'; open -a AeroSpace; brew services start sketchybar
