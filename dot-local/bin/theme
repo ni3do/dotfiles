@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Switch every themed app between Tokyo Night and Catppuccin.
+#
+#   theme               switch to the other one
+#   theme tokyo         Tokyo Night
+#   theme catppuccin    Catppuccin Mocha
+#
+# It edits the configs in this repo, so a switch shows up in `git status`.
+# The prompt, tmux and most CLI tools use the terminal's colours and just follow.
+set -euo pipefail
+
+repo=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)
+ghostty=$repo/dot-config/ghostty/config
+
+want=${1:-}
+if [ -z "$want" ]; then
+  if grep -q '^theme = tokyo-night' "$ghostty"; then want=catppuccin; else want=tokyo; fi
+fi
+
+case "$want" in
+  tokyo)
+    terminal=tokyo-night.conf nvim=tokyonight-night omniwm=tokyo-night pi=tokyo-night
+    border='red = 0.478, green = 0.635, blue = 0.969, alpha = 1' ;; # #7aa2f7
+  catppuccin)
+    terminal=catppuccin-mocha.conf nvim=catppuccin-mocha omniwm=catppuccin pi=catppuccin
+    border='red = 0.796, green = 0.651, blue = 0.969, alpha = 1' ;; # #cba6f7
+  *) echo "usage: theme [tokyo|catppuccin]" >&2; exit 1 ;;
+esac
+
+# put <file> <text before> <new value> <text after>: replace the one value in between
+put() {
+  BEFORE=$2 VALUE=$3 AFTER=$4 perl -0pi -e '
+    $n = s/(\Q$ENV{BEFORE}\E)[^"}\n]*(\Q$ENV{AFTER}\E)/$1$ENV{VALUE}$2/;
+    END { exit($n ? 0 : 1) }' "$repo/$1" || { echo "theme: no theme setting found in $1" >&2; failed=1; }
+}
+
+failed=0
+put dot-config/ghostty/config 'theme = ' "$terminal" $'\n'
+put dot-config/nvim/lua/plugins/colorscheme.lua 'colorscheme = "' "$nvim" '"'
+put dot-pi/agent/settings.json '"theme": "' "$pi" '"'
+put dot-config/omniwm/shell/shell.luau 'theme = "' "$omniwm" '"'
+# Last: saving OmniWM's settings also reloads the side terminal.
+put dot-config/omniwm/settings.luau 'color = { ' "$border" ' }'
+
+pkill -USR2 -x ghostty || true # Ghostty reloads its config on this signal
+echo "$want"
+exit "$failed"
