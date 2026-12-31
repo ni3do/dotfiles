@@ -25,7 +25,11 @@ local settings: OmniWMSettings = {
 
     borders = { enabled = true, width = 3, color = { red = 0.776, green = 0.627, blue = 0.965, alpha = 1 } }, -- #c6a0f6
 
-    workspaceBar = { enabled = true, hideEmptyWorkspaces = true },
+    workspaceBar = {
+        enabled = true,
+        hideEmptyWorkspaces = true,
+        hideInNativeFullscreen = true, -- e.g. a fullscreen video
+    },
 
     -- A column that slides in from the right over any workspace. Uses the Ghostty config.
     quakeTerminal = { position = "right", widthPercent = 40, heightPercent = 100 },
