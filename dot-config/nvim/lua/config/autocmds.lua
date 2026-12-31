@@ -7,3 +7,13 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
     vim.opt_local.undofile = false
   end,
 })
+
+-- Copy yanks, but not deletes or changes, to the system clipboard.
+vim.api.nvim_create_autocmd("TextYankPost", {
+  callback = function()
+    local event = vim.v.event
+    if event.operator == "y" and event.regname == "" then
+      vim.fn.setreg("+", event.regcontents, event.regtype)
+    end
+  end,
+})
