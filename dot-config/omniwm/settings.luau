@@ -1,7 +1,7 @@
 --!strict
 -- Shortcuts live in init.luau, the bar's widgets in shell/shell.luau.
 local settings: OmniWMSettings = {
-    general = { defaultLayoutType = "niri" },
+    general = { defaultLayoutType = "niri", ipcEnabled = true },
 
     -- 8 pt everywhere, also around a lone or fullscreen window.
     gaps = {

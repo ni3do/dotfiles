@@ -141,6 +141,7 @@ These are non-obvious and have each caused a real bug:
 │   ├── claude/          # statusline.sh for Claude Code
 │   ├── ghostty/         # Terminal emulator
 │   ├── kanata/          # Keyboard remapper
+│   ├── omniwm/          # Window manager and bar, on trial
 │   ├── nvim/            # Neovim configuration (LazyVim)
 │   ├── sketchybar/      # macOS menu bar
 │   ├── starship/        # Prompt configuration
@@ -223,6 +224,23 @@ killall sketchybar; sketchybar &
 - Quick launch: `alt-t` terminal, `alt-b` browser, `alt-m` music
 - Service mode: `alt-shift-;` then `esc` to reload
 
+## OmniWM Configuration (trial)
+
+`dot-config/omniwm/` replaces AeroSpace, SketchyBar and borders while it is on
+trial. It refuses to manage windows while AeroSpace runs. `setup.sh` still
+installs the old stack; switch it over, or delete `omniwm/`, when the trial ends.
+
+- `settings.luau`: scrolling (Niri) layout, gaps, border, app rules
+- `init.luau`: every shortcut
+- `shell/shell.luau`: bar widgets and Catppuccin palette
+
+Saving a file reloads it. The Settings window writes to `settings.luau`, so
+check `git diff` after using it. Back to the old stack:
+
+```bash
+osascript -e 'quit app "OmniWM"'; open -a AeroSpace; brew services start sketchybar
+```
+
 ## Validation and Testing
 
 ```bash
@@ -245,7 +263,7 @@ and `git` stubbed rather than running it for real — it is destructive by desig
 Conventional Commits: `type(scope): summary`.
 
 Scopes in use: `nvim`, `zsh`, `tmux`, `ghostty`, `sketchybar`, `aerospace`,
-`kanata`, `pi`, `ts`, `setup`, `docs`.
+`kanata`, `omniwm`, `pi`, `ts`, `setup`, `docs`.
 
 ## Important Notes
 

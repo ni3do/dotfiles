@@ -22,3 +22,4 @@ dot-config/omniwm/omniwm-config.d.luau
 dot-config/omniwm/shell/.backups/
 dot-config/omniwm/shell/default/
 dot-config/omniwm/shell/omniwm.d.luau
+dot-config/omniwm/shell/.luaurc
