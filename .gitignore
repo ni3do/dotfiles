@@ -14,3 +14,12 @@ debug.log
 dot-pi/agent/auth.json
 dot-pi/agent/sessions/
 dot-pi/agent/.update-check
+
+# OmniWM writes these next to its config.
+dot-config/omniwm/.backups/
+dot-config/omniwm/.install-*
+dot-config/omniwm/omniwm-config.d.luau
+dot-config/omniwm/shell/.backups/
+dot-config/omniwm/shell/default/
+dot-config/omniwm/shell/omniwm.d.luau
+dot-config/omniwm/shell/.luaurc
