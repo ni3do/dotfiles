@@ -40,7 +40,7 @@ export STARSHIP_CONFIG=~/.config/starship/starship.toml
 
 # FZF
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow'
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+command -v fzf >/dev/null && source <(fzf --zsh) # Ctrl-R history, Ctrl-T files
 
 # Nvim
 alias vi=nvim
@@ -93,6 +93,9 @@ antigen bundle Aloxaf/fzf-tab
 
 antigen apply
 
+# oh-my-zsh takes Ctrl-R back, so give it to fzf again
+(( $+widgets[fzf-history-widget] )) && bindkey '^R' fzf-history-widget
+
 # Fix zsh-vi-mode paste uppercase bug
 # Disable bracketed paste mode to prevent ~ at end of paste triggering swap-case
 # Must be set AFTER antigen apply
@@ -111,9 +114,6 @@ case ":$PATH:" in
 esac
 # pnpm end
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 if [ -x /opt/homebrew/bin/brew ]; then
   eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then

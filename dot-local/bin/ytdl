@@ -1,0 +1,60 @@
+#!/bin/bash
+# Download videos for offline viewing via yt-dlp.
+#
+# Deliberately hermetic: --ignore-config means this script is unaffected by any
+# ~/.config/yt-dlp/config, and adding such a config later will not change its
+# behaviour. That matters because extractor development in ~/repo/yt-dlp-fork
+# runs bare `yt-dlp`; the two must not leak settings into each other.
+#
+# Always uses the Homebrew binary, never a local checkout.
+#
+# Usage:
+#   ytdl <url> [<url>...]        download to $YTDL_DIR (default ~/Movies/YouTube)
+#   YTDL_DIR=/tmp ytdl <url>     override destination
+#   ytdl -f best <url>           extra flags are passed through to yt-dlp
+
+set -euo pipefail
+
+YTDL_BIN=/opt/homebrew/bin/yt-dlp
+DEST="${YTDL_DIR:-$HOME/Movies/YouTube}"
+
+[[ -x "$YTDL_BIN" ]] || { echo "yt-dlp not found at $YTDL_BIN — brew install yt-dlp" >&2; exit 1; }
+[[ $# -gt 0 ]] || { echo "usage: ytdl <url> [<url>...]" >&2; exit 1; }
+
+mkdir -p "$DEST"
+
+# Format selection policy.
+#
+# TODO(simon): tune this — it is the one genuinely subjective choice here, and
+# it depends on things only you know: which device you watch on, how much disk
+# you are willing to spend, and whether you care about 4K/60fps.
+#
+# The trade-offs:
+#   - Uncapped ("bv*+ba/b") grabs 4K where offered. A 10-minute 4K clip is
+#     ~500MB-1GB; a flight's worth of video will fill a laptop fast.
+#   - Capping height (e.g. [height<=1080]) is the usual sweet spot, and matters
+#     more than it sounds: YouTube only serves VP9/AV1 above 1080p in many
+#     cases, so capping also tends to keep you on widely-playable codecs.
+#   - Forcing MP4/H.264 (ext=mp4, vcodec:h264) plays natively in QuickTime and
+#     on iOS with hardware decoding — i.e. far better battery life offline —
+#     at the cost of a somewhat larger file for the same quality than VP9/AV1.
+#     You have no mpv/VLC installed, so QuickTime compatibility is worth real
+#     money here.
+#
+# Current default: 1080p cap, prefer H.264 MP4, fall back to anything.
+FORMAT="bv*[height<=1080][vcodec^=avc1]+ba[ext=m4a]/bv*[height<=1080]+ba/b"
+
+exec "$YTDL_BIN" \
+  --ignore-config \
+  --format "$FORMAT" \
+  --merge-output-format mp4 \
+  --output "$DEST/%(uploader)s/%(title).150B [%(id)s].%(ext)s" \
+  --download-archive "$DEST/.archive" \
+  --embed-metadata \
+  --embed-chapters \
+  --embed-thumbnail \
+  --embed-subs \
+  --sub-langs 'en,de,-live_chat' \
+  --concurrent-fragments 4 \
+  --no-playlist-reverse \
+  "$@"

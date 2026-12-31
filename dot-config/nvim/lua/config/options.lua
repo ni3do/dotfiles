@@ -6,5 +6,5 @@
 vim.opt.clipboard = ""
 
 -- Python LSP and tooling preferences
-vim.g.lazyvim_python_lsp = "basedpyright" -- Use basedpyright (faster) or "pyright"
-vim.g.lazyvim_python_ruff = "ruff" -- Use ruff for formatting/linting
+vim.g.lazyvim_python_lsp = "ty" -- Astral type checker and language server
+vim.g.lazyvim_python_ruff = "ruff" -- Astral linter, formatter, and language server
