@@ -2,27 +2,29 @@
 local wm = omniwm
 local map = wm.keymap.set
 
--- Focus: h/l walk along the columns, j/k within one.
+-- Focus.
 map("Option+H", wm.cmd.focus("left"))
 map("Option+J", wm.cmd.focus("down"))
 map("Option+K", wm.cmd.focus("up"))
 map("Option+L", wm.cmd.focus("right"))
 
--- Move: h/l move the whole column, j/k reorder the windows in it.
+-- Swap with the neighbour on that side.
 map("Option+Shift+H", wm.cmd.moveColumn("left"))
-map("Option+Shift+J", wm.cmd.move("down"))
-map("Option+Shift+K", wm.cmd.move("up"))
+map("Option+Shift+J", wm.cmd.moveColumn("down"))
+map("Option+Shift+K", wm.cmd.moveColumn("up"))
 map("Option+Shift+L", wm.cmd.moveColumn("right"))
 
--- Stack a window into the column beside it, or pull it back out.
-map("Option+Shift+Left Arrow", wm.cmd.consumeOrExpelWindowLeft())
-map("Option+Shift+Right Arrow", wm.cmd.consumeOrExpelWindowRight())
+-- Tab a window together with its neighbour, or pull it back out.
+map("Option+Shift+Left Arrow", wm.cmd.move("left"))
+map("Option+Shift+Down Arrow", wm.cmd.move("down"))
+map("Option+Shift+Up Arrow", wm.cmd.move("up"))
+map("Option+Shift+Right Arrow", wm.cmd.move("right"))
 
--- Column size and shape.
-map("Option+Slash", wm.cmd.cycleSize("forward"))
-map("Option+Comma", wm.cmd.toggleColumnTabbed())
-map("Option+Shift+Minus", wm.cmd.setContainerPrimarySpan("-10%"))
-map("Option+Shift+Equal", wm.cmd.setContainerPrimarySpan("+10%"))
+-- Splits and sizes.
+map("Option+Slash", wm.cmd.toggleSplit())
+map("Option+Shift+Slash", wm.cmd.swapSplit())
+map("Option+Shift+Minus", wm.cmd.resizeFocused("shrink"))
+map("Option+Shift+Equal", wm.cmd.resizeFocused("grow"))
 map("Control+Option+Shift+F", wm.cmd.toggleFullscreen())
 map("Control+Option+F", wm.cmd.toggleFocusedWindowFloating())
 

@@ -230,7 +230,7 @@ killall sketchybar; sketchybar &
 trial. It refuses to manage windows while AeroSpace runs. `setup.sh` still
 installs the old stack; switch it over, or delete `omniwm/`, when the trial ends.
 
-- `settings.luau`: scrolling (Niri) layout, gaps, border, app rules
+- `settings.luau`: Dwindle (Hyprland-style) layout, gaps, border, app rules
 - `init.luau`: every shortcut
 - `shell/shell.luau`: bar widgets and Catppuccin palette
 
