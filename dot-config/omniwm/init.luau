@@ -57,7 +57,9 @@ map("Option+Shift+Tab", function(ctx: ConfigContext)
 end, { reads = { "monitors", "placement", "frames" }, label = "Workspace to next display" })
 
 -- Apps.
-map("Option+T", wm.act.openApp("com.mitchellh.ghostty"))
+map("Option+T", wm.cmd.toggleQuakeTerminal())
+map("Option+Shift+T", wm.act.openApp("com.mitchellh.ghostty"))
+map("Option+I", wm.act.openApp("com.nousresearch.hermes-bundled")) -- I for AI
 map("Option+B", wm.act.openApp("com.apple.Safari"))
 map("Option+M", wm.act.openApp("com.spotify.client"))
 
