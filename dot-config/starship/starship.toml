@@ -2,18 +2,25 @@ add_newline = false
 # A minimal left prompt
 format = """$directory$character"""
 palette = "catppuccin_mocha"
-# move the rest of the prompt to the right
-right_format = """$all"""
+# Only what is listed here shows on the right; $all would add Node, AWS and more.
+right_format = """$hostname$git_branch$git_state$git_status$cmd_duration"""
 command_timeout = 1000
 
 [character]
 success_symbol = '[➜](bold green)'
+error_symbol = '[➜](bold red)'
+
+[hostname] # only over SSH
+format = '[$hostname]($style) '
+
+[cmd_duration] # only for commands over 2 seconds
+format = '[$duration]($style)'
 
 # [directory.substitutions]
 # '~/tests/starship-custom' = 'work-project'
 
 [git_branch]
-format = '[$symbol$branch(:$remote_branch)]($style)'
+format = '[$symbol$branch(:$remote_branch)]($style) '
 
 [palettes.catppuccin_mocha]
 rosewater = "#f5e0dc"
