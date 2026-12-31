@@ -63,7 +63,7 @@ map("Option+M", wm.act.openApp("com.spotify.client"))
 
 -- See everything, find anything.
 map("Option+O", wm.cmd.toggleOverview())
-map("Option+P", wm.cmd.openCommandPalette())
+map("Option+Space", wm.cmd.openCommandPalette())
 
 -- Service mode: one key, then back to normal. Escape leaves it.
 map("Option+Shift+Semicolon", wm.keymap.mode("service", { oneShot = true }))
