@@ -29,7 +29,7 @@ return {
     profile = "default",
     profiles = {
         default = {
-            theme = "catppuccin",
+            theme = "tokyo-night",
             workspaceBar = {
                 -- No bar, only pills floating over the wallpaper.
                 transparentBackground = true,
