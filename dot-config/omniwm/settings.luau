@@ -23,7 +23,7 @@ local settings: OmniWMSettings = {
 
     dwindle = { resizeStepPercent = 10 },
 
-    borders = { enabled = true, width = 3, color = { red = 0.776, green = 0.627, blue = 0.965, alpha = 1 } }, -- #c6a0f6
+    borders = { enabled = true, width = 3, color = { red = 0.478, green = 0.635, blue = 0.969, alpha = 1 } }, -- set by the `theme` command
 
     workspaceBar = {
         enabled = true,

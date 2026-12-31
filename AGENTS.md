@@ -147,7 +147,9 @@ These are non-obvious and have each caused a real bug:
 │   ├── starship/        # Prompt configuration
 │   └── tmux/            # Tmux configuration
 ├── dot-local/bin/       # Maps to ~/.local/bin/
-│   └── ts               # Interactive tmux session picker (fzf)
+│   ├── theme            # Switch all apps between Tokyo Night and Catppuccin
+│   ├── ts               # Interactive tmux session picker (fzf)
+│   └── ytdl             # Download videos for offline viewing (yt-dlp)
 ├── dot-pi/agent/        # Maps to ~/.pi/agent/ (pi coding agent)
 │   ├── settings.json    # Provider/model, theme, packages
 │   ├── extensions/      # Local TypeScript extensions (custom footer)
@@ -178,6 +180,13 @@ either prefix, and derive paths from `$HOME` rather than `/Users/...`.
 Because `~/.zshrc` is a symlink into this repo, installers that "back up your
 shell config" drop their backups **here**. `*.bak*` is gitignored for that
 reason; delete such files rather than committing them.
+
+## Themes
+
+`theme` switches Ghostty, OmniWM, Neovim and pi between Tokyo Night and Catppuccin
+by editing their configs here; `theme tokyo` or `theme catppuccin` picks one. Starship,
+tmux and most CLI tools use the terminal's 16 colours, so keep hex colours out of
+their configs. Commit the result only to change the default.
 
 ## Tmux Configuration
 
@@ -247,7 +256,7 @@ installs the old stack; switch it over, or delete `omniwm/`, when the trial ends
 
 - `settings.luau`: Dwindle (Hyprland-style) layout, gaps, border, app rules
 - `init.luau`: every shortcut
-- `shell/shell.luau`: bar widgets and Catppuccin palette
+- `shell/shell.luau`: bar widgets and theme
 
 Saving a file reloads it. The Settings window writes to `settings.luau`, so
 check `git diff` after using it.

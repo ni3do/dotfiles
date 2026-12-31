@@ -1,6 +1,6 @@
--- See-through pills that take on the wallpaper's colour.
-local PILL = "#1E1E2E59" -- Catppuccin base at 35%
-local EDGE = "#CDD6F424"
+-- See-through pills that take on the wallpaper's colour, in the theme's own colours.
+local PILL = "background/0.35"
+local EDGE = "foreground/0.14"
 
 local skin = require("./skin")({
     capsules = true,
