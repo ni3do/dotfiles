@@ -26,8 +26,15 @@ local settings: OmniWMSettings = {
 
     workspaceBar = { enabled = true, hideEmptyWorkspaces = true },
 
-    -- Empty on purpose: this frees every default shortcut.
-    hotkeys = {},
+    -- Slides down over any workspace. Uses the Ghostty config.
+    quakeTerminal = { position = "top", widthPercent = 100, heightPercent = 50 },
+
+    -- Only the keys inside search; naming no others frees every default shortcut.
+    hotkeys = {
+        { id = "palette.topHit.1", binding = "Option+A" },
+        { id = "palette.topHit.2", binding = "Option+S" },
+        { id = "palette.topHit.3", binding = "Option+D" },
+    },
 
     workspaces = {
         { id = "6E0B0C52-0D0B-4B52-9E0B-6B1B0E1A0001", name = "1", layoutType = "default", monitorAssignment = { type = "main" } },
