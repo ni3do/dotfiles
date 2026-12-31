@@ -35,7 +35,7 @@ if ! command -v brew &> /dev/null; then
 fi
 
 echo "Installing core dependencies..."
-brew install stow jq curl git neovim tmux fzf zoxide starship eza bat yazi
+brew install stow jq curl git neovim tmux fzf fd ripgrep lazygit zoxide starship eza bat yazi
 
 if [ "$MODE" = "desktop" ]; then
   echo "Installing desktop tools..."

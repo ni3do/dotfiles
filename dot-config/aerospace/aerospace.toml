@@ -1,7 +1,6 @@
 after-startup-command = [
   'exec-and-forget sketchybar',
-  'exec-and-forget ~/.config/borders/bordersrc',
-  'exec-and-forget bash ~/.config/kanata/start-in-tmux.sh'
+  'exec-and-forget ~/.config/borders/bordersrc'
 ]
 
 # Notify Sketchybar about workspace change

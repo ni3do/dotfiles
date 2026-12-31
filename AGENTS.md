@@ -186,6 +186,21 @@ reason; delete such files rather than committing them.
 - TPM plugins: tpm, vim-tmux-navigator, tmux-which-key, tmux-sessionx,
   tmux-floax, catppuccin
 
+## Kanata Configuration
+
+Kanata runs as root from launchd and starts at boot. It uses **copies** in
+`/Library/Application Support/Kanata/`, so unlike the rest of this repo, editing
+`dot-config/kanata/personal.kbd` changes nothing until you install it again:
+
+```bash
+sudo launchctl bootout system/dev.kanata.kanata   # only if it is running
+sudo /bin/bash ~/.config/kanata/install-service.sh /opt/homebrew/bin/kanata
+```
+
+It needs Karabiner's VirtualHIDDevice driver, and macOS permissions for
+`/Library/Application Support/Kanata/kanata`. The script checks that Kanata grabbed
+the keyboard before it enables start at boot. Logs: `kanata.log` in the same folder.
+
 ## SketchyBar Configuration
 
 `dot-config/sketchybar/` provides a floating Catppuccin Mocha menu bar
