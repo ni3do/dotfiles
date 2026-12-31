@@ -65,6 +65,7 @@ map("Option+M", wm.act.openApp("com.spotify.client"))
 
 -- See everything, find anything.
 map("Option+O", wm.cmd.toggleOverview())
+map("Command+Space", wm.cmd.openCommandPalette()) -- Spotlight's own shortcut is off, see AGENTS.md
 map("Option+Space", wm.cmd.openCommandPalette())
 
 -- Service mode: one key, then back to normal. Escape leaves it.
