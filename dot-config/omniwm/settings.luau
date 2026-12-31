@@ -24,9 +24,7 @@ local settings: OmniWMSettings = {
 
     borders = { enabled = true, width = 8, color = { red = 0.776, green = 0.627, blue = 0.965, alpha = 1 } }, -- #c6a0f6
 
-    -- "normal" lets the macOS menu bar, with its app icons, slide over this bar
-    -- when the pointer touches the top edge.
-    workspaceBar = { enabled = true, hideEmptyWorkspaces = true, windowLevel = "normal" },
+    workspaceBar = { enabled = true, hideEmptyWorkspaces = true },
 
     -- Slides down over any workspace. Uses the Ghostty config.
     quakeTerminal = { position = "top", widthPercent = 100, heightPercent = 50 },

@@ -3,11 +3,12 @@ return {
     profiles = {
         default = {
             theme = "catppuccin",
-            leading = { "omniwm", "workspaces", "scratchpads", "active-window" },
+            -- The bar ends at the notch. The macOS menu bar keeps the right side,
+            -- so app icons, Wi-Fi, battery and clock stay there.
+            workspaceBar = { fullWidth = false, notchMode = "fillLeftOfNotch" },
+            leading = { "omniwm", "app-menu", "workspaces", "scratchpads" },
             center = { "media" },
-            trailing = { "stats", "volume", "wifi", "battery", "weather", "clock" },
-            -- Left of the notch, so the right side has room for the stats.
-            workspaceBar = { fullWidthNotchMode = "leftOfNotch" },
+            trailing = { "stats", "weather" },
         },
     },
     weather = { city = "Zurich", units = "celsius" },
