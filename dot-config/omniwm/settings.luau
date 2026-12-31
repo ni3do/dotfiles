@@ -13,16 +13,17 @@ local settings: OmniWMSettings = {
 
     commandPalette = { unifiedSearch = true },
 
-    -- 8 pt everywhere, also around a lone or fullscreen window.
+    -- Wider than the border, so wallpaper shows around every window,
+    -- also a lone or fullscreen one.
     gaps = {
-        size = 8,
+        size = 10,
         fullscreenUsesOuterGaps = true,
-        outer = { left = 8, right = 8, top = 8, bottom = 8 },
+        outer = { left = 10, right = 10, top = 10, bottom = 10 },
     },
 
     dwindle = { resizeStepPercent = 10 },
 
-    borders = { enabled = true, width = 8, color = { red = 0.776, green = 0.627, blue = 0.965, alpha = 1 } }, -- #c6a0f6
+    borders = { enabled = true, width = 3, color = { red = 0.776, green = 0.627, blue = 0.965, alpha = 1 } }, -- #c6a0f6
 
     workspaceBar = { enabled = true, hideEmptyWorkspaces = true },
 
