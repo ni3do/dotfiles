@@ -63,6 +63,10 @@ map("Option+I", wm.act.openApp("com.nousresearch.hermes-bundled")) -- I for AI
 map("Option+B", wm.act.openApp("com.apple.Safari"))
 map("Option+M", wm.act.openApp("com.spotify.client"))
 
+-- Scratchpad: a drawer of floating windows, on any workspace.
+map("Option+C", wm.cmd.scratchpad("toggle", 1))
+map("Option+Shift+C", wm.cmd.scratchpad("assign", 1)) -- put in, or take out
+
 -- See everything, find anything.
 map("Option+O", wm.cmd.toggleOverview())
 map("Command+Space", wm.cmd.openCommandPalette()) -- Spotlight's own shortcut is off, see AGENTS.md

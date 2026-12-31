@@ -27,8 +27,8 @@ local settings: OmniWMSettings = {
 
     workspaceBar = { enabled = true, hideEmptyWorkspaces = true },
 
-    -- Slides down over any workspace. Uses the Ghostty config.
-    quakeTerminal = { position = "top", widthPercent = 100, heightPercent = 50 },
+    -- A column that slides in from the right over any workspace. Uses the Ghostty config.
+    quakeTerminal = { position = "right", widthPercent = 40, heightPercent = 100 },
 
     -- Only the keys inside search; naming no others frees every default shortcut.
     hotkeys = {
