@@ -20,6 +20,7 @@ map("Option+Shift+Right Arrow", wm.cmd.consumeOrExpelWindowRight())
 
 -- Column size and shape.
 map("Option+Slash", wm.cmd.cycleSize("forward"))
+map("Option+Shift+Slash", wm.cmd.toggleContainerFullPrimarySpan())
 map("Option+Comma", wm.cmd.toggleColumnTabbed())
 map("Option+Shift+Minus", wm.cmd.setContainerPrimarySpan("-10%"))
 map("Option+Shift+Equal", wm.cmd.setContainerPrimarySpan("+10%"))

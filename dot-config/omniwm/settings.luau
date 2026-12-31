@@ -1,7 +1,17 @@
 --!strict
 -- Shortcuts live in init.luau, the bar's widgets in shell/shell.luau.
 local settings: OmniWMSettings = {
-    general = { defaultLayoutType = "niri", ipcEnabled = true },
+    general = {
+        defaultLayoutType = "niri",
+        ipcEnabled = true,
+        workspaceAutoBackAndForth = true, -- the same workspace key again goes back
+        restoreReopenedAppWindows = true, -- a reopened app returns to its old place
+    },
+
+    -- h/l carry on to the next display at the end of the strip.
+    focus = { crossesMonitorAtEdge = true, moveCrossesMonitorAtEdge = true },
+
+    commandPalette = { unifiedSearch = true },
 
     -- 8 pt everywhere, also around a lone or fullscreen window.
     gaps = {
@@ -16,6 +26,8 @@ local settings: OmniWMSettings = {
         edgeGaps = false, -- the outer gaps already cover the screen edges
         moveWindowStacksIntoColumn = false, -- moving swaps columns, stacking has its own keys
         resizeStepPercent = 10,
+        edgePeekPercent = 2, -- show a sliver of the next column
+        keepStripEndsOnScreen = true, -- no empty space past the last column
     },
 
     borders = { enabled = true, width = 8, color = { red = 0.776, green = 0.627, blue = 0.965, alpha = 1 } }, -- #c6a0f6
